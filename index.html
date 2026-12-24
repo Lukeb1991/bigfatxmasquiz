@@ -368,7 +368,7 @@ const ROUNDS = [
   how:'Name the Christmas song from as little of it as you can.',
   steps:[
    'Tap the record to hear <b>one second</b>. Name it from that and you get 500.',
-   'Tap Hear more for 2, 5, 8, then 10 seconds. <b>Each one costs you 100.</b>',
+   'Tap Hear more for 2, 5, 10, then 15 seconds. <b>Each one costs you 100.</b>',
    'A wrong guess moves you on to the next clip too, so don’t guess for the sake of it.',
    'Get the song and you can win 150 more for <b>naming the artist</b>.',
    'There’s no clock until the artist question.'],
@@ -827,7 +827,7 @@ swipe(q,s,done,R){
   addEventListener('keydown',key); [...ctl.children].forEach((b,k)=>b.onclick=()=>go(!!k)); draw(); startTimer(R.secs,end);
 },
 music(q,s,done){
-  const S=[1,2,5,8,10],P=[500,400,300,200,100]; let k=0,heard=false; $('.lights').style.display='none';
+  const S=[1,2,5,10,15],P=[500,400,300,200,100]; let k=0,heard=false; $('.lights').style.display='none';
   const pips=add(s,'<div class="pips ctl"></div>'), rec=add(s,`<button class="vinyl" aria-label="Play the clip"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#210d1f"/></svg></span></button>`), msg=add(s,'<p class="note ctl" role="status"></p>');
   const pip=()=>{ pips.innerHTML=S.map((x,i)=>`<div class="${i==k?'now':i<k?'gone':''}"><b>${x}s</b>${P[i]}</div>`).join(''); msg.textContent=heard?`You can have up to ${S[k]} seconds now.`:'Tap the record to hear one second.' };
   const play=()=>{ heard=true; rec.classList.add('on'); playSong(q,S[k],()=>rec.classList.remove('on'),()=>{ rec.classList.remove('on'); msg.textContent='That clip won’t play. Try once more, or pass and carry on.' }) };
