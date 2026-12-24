@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4a0d2b">
 <title>Luke's Big Fat Cracking Christmas Quiz</title>
-<!-- What WhatsApp and friends show when the link is shared. The image needs its FULL web address: change REPO-NAME. -->
-<meta property="og:image" content="https://lukeb1991.github.io/REPO-NAME/preview.jpg">
+<!-- What WhatsApp and friends show when the link is shared. The image needs its FULL web address, so change it if the game moves. -->
+<meta property="og:image" content="https://playpuzzl.com/bigfatxmasquiz/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A snowy village at night with Santa flying past the moon">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://playpuzzl.com/bigfatxmasquiz/">
 <meta property="og:title" content="Luke's Big Fat Cracking Christmas Quiz">
 <meta property="og:description" content="Ten rounds, one golden cracker and a leaderboard. The village lights have blown. Think you can get them back on?">
 <meta name="description" content="Ten rounds, one golden cracker and a leaderboard. The village lights have blown. Think you can get them back on?">
@@ -56,24 +57,11 @@ h1,h2,h3,p{margin:0}
 .door{fill:#2a1426;transition:fill .5s}.lit .door{fill:#ffb347}
 .eave,.smoke{opacity:0;transition:opacity .4s}.lit .eave{opacity:1}
 .eave circle:nth-child(3n){fill:#ff5470}.eave circle:nth-child(3n+1){fill:#ffdb6e}.eave circle:nth-child(3n+2){fill:#7fe0ff}
-.folk{transform:scale(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,1.9,.4,1)}.lit .folk{transform:scale(1)}
-.arm{transform-box:fill-box;transform-origin:0 100%}
 [data-view=scene] .lit .smoke{opacity:1}[data-view=scene] .lit .smoke circle{animation:puff 3s linear infinite;animation-delay:calc(var(--i)*-1s)}
 @keyframes puff{from{transform:none;opacity:.8}to{transform:translate(7px,-22px);opacity:0}}
-.scene svg{transform-origin:0 0;transition:transform 1.5s cubic-bezier(.6,0,.2,1)}
-.power .win{transition:fill .12s}.ignite .win{transition-delay:calc(var(--i)*.13s)}
-.ignite .glow{transition:opacity 1.2s .5s}.ignite .eave,.ignite .door{transition-delay:1.05s}.ignite .folk{transition-delay:calc(1.15s + var(--i)*.14s)}
-.boom .folk{animation:jump .42s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.2s)}
-.boom .arm{animation:wave .3s infinite alternate}
-@keyframes jump{to{transform:translateY(-6px)}}@keyframes wave{to{transform:rotate(-38deg)}}
-.quake{animation:quake .5s}
-@keyframes quake{15%,55%{transform:translate(-7px,4px)}35%,75%{transform:translate(7px,-4px)}}
-.party .house.lit{animation:hop .5s calc(1.3s + var(--h)*.09s) cubic-bezier(.3,0,.3,1)}
-@keyframes hop{40%{transform:translateY(-9px)}}
-.flash{position:fixed;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff7d6,#ffcf4a66 45%,#0000 75%);animation:flash .9s forwards}
-@keyframes flash{from{opacity:.9}to{opacity:0}}
-.ring{position:fixed;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:5px solid #ffcf4a;z-index:8;pointer-events:none;animation:ring 1s cubic-bezier(.1,.7,.3,1) forwards}
-@keyframes ring{to{transform:scale(26);opacity:0;border-width:.5px}}
+.new .win{transition-delay:calc(var(--i)*.05s)}.new .eave,.new .door{transition-delay:.35s}
+.new{animation:hop .5s cubic-bezier(.3,0,.3,1)}.new .glow{animation:swell 1.3s}
+@keyframes hop{40%{transform:translateY(-8px)}}@keyframes swell{30%{opacity:1;filter:brightness(1.6)}}
 .next .roof{animation:pulse 1.1s infinite alternate}
 @keyframes pulse{to{filter:brightness(1.7)}}
 .bulbT{fill:#3b2846;transition:fill .4s}
@@ -83,22 +71,8 @@ h1,h2,h3,p{margin:0}
 /* ---------- Layout ---------- */
 #app{position:relative;z-index:2;min-height:100dvh;max-width:660px;margin:auto;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 [data-view=scene] #app{padding-bottom:min(50vw,34vh,360px)}
-[data-view=scene].power #app{padding-bottom:max(22px,env(safe-area-inset-bottom))}
-.power .scene::after{content:'';position:absolute;inset:0 0 auto;height:44%;background:linear-gradient(#0b0512f2 55%,#0b051200)}
-.front{transition:opacity .9s}.back .front{opacity:0}
-.pw .tag{justify-self:center}
-.pw{display:grid;gap:12px;justify-items:center;text-align:center;margin-top:2.5vh}
-.pw h2{font-size:clamp(28px,min(8.4vw,6.4vh),52px)}
-.lever span:not(:empty){background:var(--gold);color:var(--ink);border-radius:99px;padding:7px 20px}
 .slam{animation:slam .6s cubic-bezier(.2,1.5,.4,1)!important}
 @keyframes slam{from{transform:scale(2.6);opacity:0}}
-.lever{margin:auto auto 0;background:none;color:#fff;font-weight:900;font-size:20px;display:grid;justify-items:center;gap:8px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .4s,transform .4s;border-radius:20px}
-.lever svg{width:min(132px,17vh);height:auto;filter:drop-shadow(0 8px 0 #0006)}
-.lever .hand{transition:transform .16s cubic-bezier(.6,0,1,.6)}.lever.on .hand{transform:translateY(62px)}
-.lever:not(.on) .hand{animation:nudge 1.1s infinite ease-in-out}
-@keyframes nudge{0%,55%,100%{transform:none}75%{transform:translateY(12px)}}
-.lever .led{fill:#ff3b55}.lever.on .led{fill:#3ddc84}
-.lever.gone{opacity:0;transform:translateY(60px)}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:12px 22px;border-radius:20px;background:var(--gold);color:var(--ink);font-weight:900;font-size:19px;box-shadow:0 6px 0 #0005;transition:transform .12s,box-shadow .12s}
 .btn:active,.opt:active,.tok:active{transform:translateY(5px);box-shadow:0 1px 0 #0005}
 .btn.alt{background:#ffffff24;color:#fff;box-shadow:none;min-height:50px;font-size:16px}
@@ -172,6 +146,10 @@ h1,h2,h3,p{margin:0}
 .rec .disp{font-size:clamp(22px,6.4vw,32px);position:relative}
 .rec p{font-weight:700;font-size:18px}
 .stamp{position:absolute;top:24px;left:22px;padding:6px 14px;border-radius:12px;font-weight:900;font-size:20px;color:#fff;opacity:0;rotate:-8deg}
+.verdict{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:18px;color:#fff;background:var(--v);animation:vin .22s cubic-bezier(.2,1.4,.4,1)}
+.verdict svg{width:84px;animation:drop .35s cubic-bezier(.2,1.6,.4,1)}.verdict .disp{font-size:clamp(28px,8.4vw,42px)}
+@keyframes vin{from{transform:scale(.7);opacity:0}}
+.pipsT{display:flex;gap:4px}.pipsT i{flex:1;height:10px;border-radius:9px;background:#ffffff2e;transition:background .2s}.pipsT .ok{background:#3ddc84}.pipsT .bad{background:#ff4d66}
 .note{min-height:50px;text-align:center;font-weight:700}
 
 /* music */
@@ -259,7 +237,7 @@ input[type=range]::-moz-range-thumb{width:40px;height:40px;border-radius:50%;bac
 @keyframes up{20%{transform:translate(-50%,-30px) scale(1.25)}to{transform:translate(-50%,-150px);opacity:0}}
 @media(min-width:760px){.lock{padding-top:26px}}
 @media(min-width:560px){.opts.grid{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sleigh{display:none}.folk{transition:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sleigh{display:none}}
 </style>
 </head>
 <body data-view="scene">
@@ -332,7 +310,7 @@ const ROUNDS = [
   {p:100,q:'Man turns up to his wife’s work do, ruins it, ruins the building and ruins his feet.',a:'Die Hard',o:['Lethal Weapon','Jingle All the Way','Violent Night']},
   {p:100,q:'Boy in pyjamas gets into a stranger’s vehicle at midnight. The staff sing at him about hot drinks.',a:'The Polar Express',o:['The Snowman','The Christmas Chronicles','Arthur Christmas']},
   {p:150,q:'Divorced dad startles a man off a roof, takes his clothes and is contractually obliged to put on weight.',a:'The Santa Clause',alt:['Santa Claus','The Santa Claus'],o:['Fred Claus','Bad Santa','Elf']},
-  {p:150,q:'Dad buys an exotic pet without reading the care instructions. The whole town pays for it.',a:'Gremlins',o:['Krampus','Jumanji','Jack Frost']},
+  {p:150,sub:'It’s set at Christmas',q:'Dad buys an exotic pet without reading the care instructions. The whole town pays for it.',a:'Gremlins',o:['Krampus','Jumanji','Jack Frost']},
   {p:200,q:'Two women swap houses with a stranger off the internet to get away from men. It does not work.',a:'The Holiday',o:['Last Christmas','Love Actually','The Family Stone']},
   {p:250,q:'Man learns from a wingless stranger that without him, his town would have much better nightlife.',a:'It’s a Wonderful Life',alt:['Its a Wonderful Life','Wonderful Life'],o:['Miracle on 34th Street','The Bishop’s Wife','Scrooge']},
   {p:250,q:'One undelivered bike exposes serious problems in a family-run logistics firm.',a:'Arthur Christmas',o:['The Christmas Chronicles','Noelle','Fred Claus']},
@@ -344,8 +322,8 @@ const ROUNDS = [
   steps:[
    '<b>Yes?</b> Swipe right or tap Topper.',
    '<b>No?</b> Swipe left or tap Flopper. Songs that got to number one a week too early are still floppers.',
-   'You have 45 seconds to get through 16 records.',
-   'Right earns 60. <b>Wrong costs you 30</b>, so don’t just swipe wildly.'],
+   'You have 45 seconds for 16 records. The clock stops while we show you if you got it.',
+   'The record turns <b>green if you’re right</b> (+60) and <b>red if you’re wrong</b> (−30).'],
   qs:[{cards:[ // [title, artist, was it the Christmas number one?, note]
   ['Bohemian Rhapsody','Queen',1,'1975, and again in 1991.'],
   ['Wonderwall','Oasis',0,'It stalled at number two in 1995.'],
@@ -544,10 +522,8 @@ const sfx = {
 function hiss(at,d,v,f,q=.8){ if(muted||!audio())return; const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0); for(let i=0;i<n;i++)c[i]=Math.random()*2-1;
   const s=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+at; s.buffer=b; l.type='bandpass'; l.frequency.value=f; l.Q.value=q; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+d*.15); g.gain.exponentialRampToValueAtTime(.0001,t+d); s.connect(l).connect(g).connect(ac.destination); s.start(t) }
 Object.assign(sfx,{
-  clunk:()=>{ note(120,0,.18,'square',.2,45); hiss(0,.12,.35,2200) },
   zap:()=>{ note(100,0,.12,'sawtooth',.09); hiss(0,.1,.12,4200,3) },
   boom:()=>{ note(70,0,.9,'sine',.4,32); hiss(0,.8,.3,500); [523,659,784,1047,1319,1568].forEach((f,i)=>bell(f,.04+i*.06,.15)); [523,659,784,1047].forEach(f=>note(f,.42,1.5,'triangle',.07)) },
-  cheer:()=>{ hiss(0,2.2,.2,1100); hiss(.1,1.9,.12,1900); [[480,1050,.1],[560,1250,.35],[420,900,.55],[620,1300,.8]].forEach(([a,b,t])=>note(a,t,.4,'sine',.045,b)) },
   fizz:()=>{ note(400,0,.35,'sine',.05,1500); hiss(.35,.5,.16,3000) }
 });
 const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p) }catch(e){} };
@@ -562,8 +538,6 @@ function village(){
     const rh=w*.52, top=y-h, cols=w>50?3:2, rows=h>55?3:2, win=[];
     for(let a=0;a<cols;a++)for(let b=0;b<rows;b++){ const cw=w/cols; if(b==rows-1&&a==cols-1)continue; win.push(`<rect class="win" style="--i:${win.length}" x="${x+cw*a+cw/2-4.5}" y="${top+7+b*17}" width="9" height="10" rx="1.5"/>`) }
     const dx=x+w-w/cols/2;
-    const folk=[[-3,0],[w*.32,1],[w+4,2]].slice(0,w>50?3:2).map(([a,n])=>{ const c=['#e0304a','#ffcf4a','#2c9a6a','#7fe0ff','#ff8fb0','#f08a3c'], k1=c[(i*2+n)%6], k2=c[(i*2+n+3)%6], sk=['#f6c7a8','#8a5636','#e0a87e','#5e3a28'][(i+n)%4];
-      return `<g transform="translate(${x+a} ${y+5})"><g class="folk" style="--i:${n}"><path class="arm" d="M2.4-7.5l4.6-5.4" stroke="${k1}" stroke-width="2.4" stroke-linecap="round"/><path d="M-4.8 0l1.5-8.6q3.3-2.6 6.6 0L4.8 0z" fill="${k1}"/><circle cy="-11.6" r="3.3" fill="${sk}"/><path d="M-3.7-12.2q.3-4.6 3.7-4.9 3.4.3 3.7 4.9z" fill="${k2}"/><path d="M-3.8-12.9h7.6v1.7h-7.6z" fill="#fff"/><circle cy="-17.6" r="1.4" fill="#fff"/></g></g>` }).join('');
     const eave=Array.from({length:7},(_,n)=>`<circle cx="${x-3+(w+6)*n/6}" cy="${top+4+(n%2?1.6:0)}" r="1.7"/>`).join('');
     const smoke=[0,1,2].map(n=>`<circle style="--i:${n}" cx="${x+w*.68+4}" cy="${top-rh*.95-6}" r="${2.4+n*.5}" fill="#fff"/>`).join('');
     return `<g class="house" data-h="${i}" style="--h:${i}"><ellipse class="glow" cx="${x+w/2}" cy="${y-h*.4}" rx="${w}" ry="${h*.95}" fill="url(#gl)"/>
@@ -572,7 +546,7 @@ function village(){
     <path class="roof" d="M${x-5} ${top+2}L${x+w/2} ${top-rh}L${x+w+5} ${top+2}z" fill="#fff"/><path d="M${x+w/2} ${top-rh}L${x+w+5} ${top+2}H${x+w*.62}z" fill="#d8cce2"/>
     ${k==1?`<path d="M${x+w/2-7} ${top-rh+8}v-16l7-22 7 22v16z" fill="#2f5660"/><path d="M${x+w/2} ${top-rh-40}v12m-4-8h8" stroke="#fff" stroke-width="2"/>`:''}
     ${win.join('')}<path d="M${dx-5} ${y}v-13q0-5 5-5t5 5v13z" class="door"/><circle cx="${dx+2.5}" cy="${y-8}" r="1" fill="#ffcf4a"/>
-    ${k==2?`<path d="M${x+w} ${top+14}h16" stroke="#2a1426" stroke-width="2"/><rect x="${x+w+3}" y="${top+16}" width="15" height="17" rx="2" fill="#ffcf4a"/><path d="M${x+w+7} ${top+21}h6v8h-6z" fill="#b34a42"/>`:''}<g class="eave">${eave}</g><g class="smoke">${smoke}</g>${folk}</g>`};
+    ${k==2?`<path d="M${x+w} ${top+14}h16" stroke="#2a1426" stroke-width="2"/><rect x="${x+w+3}" y="${top+16}" width="15" height="17" rx="2" fill="#ffcf4a"/><path d="M${x+w+7} ${top+21}h6v8h-6z" fill="#b34a42"/>`:''}<g class="eave">${eave}</g><g class="smoke">${smoke}</g></g>`};
   const bulbs=[[200,150],[191,158],[209,160],[184,170],[200,168],[216,172],[178,184],[193,181],[208,184],[223,186]].map(([x,y])=>`<circle class="bulbT" cx="${x}" cy="${y}" r="2.7"/>`).join('');
   $('#scene').innerHTML=`<svg viewBox="0 0 400 232" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffd978" stop-opacity=".6"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient></defs>
   <path d="M-1200 240V90q200-50 420-10t400-22 400 6 360-22 420 24 400-14 420 20v168z" fill="color-mix(in srgb,var(--b) 72%,#fff)"/>
@@ -580,18 +554,14 @@ function village(){
   ${pine(62,126,.6)}${pine(182,124,.7)}${pine(208,125,.55)}${pine(332,126,.6)}${[-60,-130,-240,-330,450,520,620,700].map((x,i)=>pine(x,128,.7+i%3*.2)).join('')}
   ${HOUSES.slice(0,6).map(house).join('')}
   <path d="M-1200 300V170q400-34 800-16t600 0 560-2 1240 14v140z" fill="color-mix(in srgb,var(--b) 14%,#fff)"/>
-  <g class="front">${HOUSES.slice(6).map((h,i)=>house(h,i+6)).join('')}</g>
-  <g class="front"><path d="M200 136l17 24h-8l15 20h-9l16 22h-62l16-22h-9l15-20h-8z" fill="#1d5b46"/><path d="M200 136l17 24h-8l15 20h-9l16 22h-31z" fill="#154636"/><path d="M196 202h8v9h-8z" fill="#3a1f22"/><path d="M200 126l3 7 7 .6-5.4 4.6 1.8 7-6.4-4-6.4 4 1.8-7-5.4-4.6 7-.6z" fill="#ffcf4a"/>${bulbs}</g>
+  <g>${HOUSES.slice(6).map((h,i)=>house(h,i+6)).join('')}</g>
+  <g><path d="M200 136l17 24h-8l15 20h-9l16 22h-62l16-22h-9l15-20h-8z" fill="#1d5b46"/><path d="M200 136l17 24h-8l15 20h-9l16 22h-31z" fill="#154636"/><path d="M196 202h8v9h-8z" fill="#3a1f22"/><path d="M200 126l3 7 7 .6-5.4 4.6 1.8 7-6.4-4-6.4 4 1.8-7-5.4-4.6 7-.6z" fill="#ffcf4a"/>${bulbs}</g>
   <path d="M-1200 400V206q500-16 1000-6t800-2 700 6 900-4v200z" fill="#fff"/>
   ${[-90,-200,480,590].map(x=>pine(x,214,1.25)).join('')}</svg>`;
 }
 function lights(n,next,tree=n>=ROUNDS.length){
-  $$('.house').forEach(h=>{ h.classList.remove('ignite','boom'); h.classList.toggle('lit',+h.dataset.h<n); h.classList.toggle('next',+h.dataset.h===next) });
+  $$('.house').forEach(h=>{ h.classList.remove('new'); h.classList.toggle('lit',+h.dataset.h<n); h.classList.toggle('next',+h.dataset.h===next) });
   $('#scene svg').classList.toggle('treelit',tree);
-}
-function zoomTo(n){ // push the camera in on one house
-  const [x,y,w,h]=HOUSES[n], v=$('#scene svg'), vw=v.clientWidth, k=vw/400, bw=$('#scene').clientWidth, bh=$('#scene').clientHeight;
-  const z=Math.min(bw*.46,bh*.27)/(w*k); v.style.transform=`translate(${bw/2-(bw-vw)/2-(x+w/2)*k*z}px,${bh*.54-(bh-vw*.58)-(y-h*.55)*k*z}px) scale(${z})`; v.classList.toggle('back',n<6);
 }
 
 /* ----- moon and sleigh ----- */
@@ -612,7 +582,7 @@ $('.sleigh').innerHTML=(()=>{
 // The moon only ever sits in empty sky. If there’s no gap for it, it stays hidden.
 let flight=null, flying=false;
 function placeMoon(){
-  const m=$('.moon'), b=document.body; if(b.dataset.view=='game'||b.classList.contains('power')){ m.style.transition='none'; m.style.opacity=0; return fly() }
+  const m=$('.moon'), b=document.body; if(b.dataset.view=='game'){ m.style.transition='none'; m.style.opacity=0; return fly() }
   app.classList.add('still'); const box=[], w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ if(!w.currentNode.data.trim())continue; const g=document.createRange(); g.selectNodeContents(w.currentNode); box.push(...g.getClientRects()) }
   $$('button,input,.panel,.rules',app).forEach(e=>box.push(e.getBoundingClientRect())); app.classList.remove('still');
@@ -666,12 +636,12 @@ const COLS=['#ffcf4a','#ff5470','#7fe0ff','#4fd38c'];
 function stopTimer(){ if(T){ clearInterval(T.iv); T=null } }
 const PT = (base,f) => five(base*(1+f*.5));
 function startTimer(secs,end,base){
-  stopTimer(); const box=$('.lights'), n=16, t0=performance.now(); let last=99;
+  stopTimer(); const box=$('.lights'), n=16; let t0=performance.now(), last=99;
   box.innerHTML=Array.from({length:n},(_,i)=>`<i style="--c:${COLS[i%4]};transform:translateY(${Math.round(Math.sin(i/(n-1)*Math.PI)*7)}px)"></i>`).join(''); box.classList.remove('hot');
-  const left=()=>Math.max(0,secs-(performance.now()-t0)/1000);
+  const left=()=>Math.min(secs,Math.max(0,secs-(performance.now()-t0)/1000));
   const wo=$('.worth'), wb=wo&&$('b',wo), wi=wo&&$('i',wo); if(wo)wo.hidden=!base;
   const show=()=>{ if(!wo||!T||!T.base)return; const f=left()/secs; wb.textContent=PT(T.base,f)*(G.joker===G.r?2:1); wi.style.transform=`scaleX(${f})` };
-  T={base,frac:()=>left()/secs,iv:setInterval(()=>{ const l=left(); show(); [...box.children].forEach((b,i)=>b.classList.toggle('off',i>=Math.ceil(l/secs*n)));
+  T={base,hold:ms=>{ t0+=ms },frac:()=>left()/secs,iv:setInterval(()=>{ const l=left(); show(); [...box.children].forEach((b,i)=>b.classList.toggle('off',i>=Math.ceil(l/secs*n)));
     if(l<=5){ box.classList.add('hot'); if(Math.ceil(l)<last&&l>0){ last=Math.ceil(l); sfx.tick() } }
     if(l<=0){ stopTimer(); end() } },100)}; show();
 }
@@ -686,7 +656,7 @@ const matches = (g,q) => { g=norm(g); return !!g && ((q.exact||[]).some(a=>norm(
 /* ----- shared bits of screen ----- */
 const setSky = s => { const r=document.documentElement.style; r.setProperty('--a',s[0]); r.setProperty('--b',s[1]) };
 let shot=0; // goes up on every screen, so old animations know to stop
-function screen(view,html,cls='',sleigh=false){ stopTimer(); stopSong(); shot++; const b=document.body; b.dataset.view=view; b.className=cls; if(cls!='power'){ const v=$('#scene svg'); v.style.transform=''; v.classList.remove('back') } app.innerHTML=html; scrollTo(0,0); flying=sleigh; placeMoon() }
+function screen(view,html,cls='',sleigh=false){ stopTimer(); stopSong(); shot++; const b=document.body; b.dataset.view=view; b.className=cls; app.innerHTML=html; scrollTo(0,0); flying=sleigh; placeMoon() }
 const muteIcon = () => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/>${muted?'<path d="M17 9l5 6m0-6l-5 6"/>':'<path d="M17 9q3 3 0 6M20 6q5 6 0 12"/>'}</svg>`;
 const hud = sub => `<header class="hud">${av(G.av)}<div class="who">${esc(G.name)}<small>${sub}</small></div><div class="pts" id="pts">${G.score.toLocaleString()}</div><button class="mute" id="mute" aria-label="${muted?'Turn sound on':'Turn sound off'}">${muteIcon()}</button></header>`;
 function countTo(el,a,b){ if(!el)return; if(calm){ el.textContent=b.toLocaleString(); return } const t0=performance.now(); (function f(t){ const k=Math.min(1,Math.max(0,(t-t0)/800)),e=1-(1-k)**3; el.textContent=Math.round(a+(b-a)*e).toLocaleString(); if(k<1)requestAnimationFrame(f) })(t0) }
@@ -715,7 +685,7 @@ function home(){
 }
 function blackout(){
   sfx.off(); lights(0); setSky(['#0f0716','#3a2140']);
-  screen('scene',`<div class="mid"><h2 class="disp">The lights have gone out</h2><p class="how">One too many inflatable Santas on the same socket. There are ten rounds and ten buildings. Finish a round and you get to switch one back on.</p><button class="btn" id="n">Fix the lights</button></div>`,'',true);
+  screen('scene',`<div class="mid"><h2 class="disp">The lights have gone out</h2><p class="how">One too many inflatable Santas on the same socket. There are ten rounds and ten buildings. Finish a round to get one back on.</p><button class="btn" id="n">Fix the lights</button></div>`,'',true);
   $('#n').onclick=()=>{ sfx.tap(); intro() };
 }
 const LASTJ = ROUNDS.reduce((n,R,i)=>R.noJoker?n:i,0); // last round the golden cracker works on
@@ -761,35 +731,16 @@ function finish(stage,res){
   const b=$('.btn',fb); b.onclick=()=>{ sfx.tap(); ask() };
   setTimeout(()=>{ fb.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'}); b.focus({preventScroll:true}) },380);
 }
-const wait = ms => new Promise(f=>setTimeout(f,calm?Math.min(ms,60):ms));
 const big1 = t => t[0].toUpperCase()+t.slice(1);
-/* The big switch-on: camera goes in on the dark building, the player pulls
-   the switch, it splutters, then the whole place comes to life. */
+/* End of a round: your score, with that round’s building lighting up in the
+   distance. Nothing to wait for, the button works straight away. */
 function roundEnd(){
-  const n=G.r, R=ROUNDS[n], place=PLACES[n]; lights(n); setSky(['#0b0512','#38234a']);
-  screen('scene',hud(`Round ${n+1} done`)+`<div class="pw"><p class="tag">${R.name} done</p><h2 class="disp">Switch ${place} back on</h2></div>
-  <button class="lever" id="lv"><svg viewBox="0 0 120 150" aria-hidden="true"><rect x="8" y="4" width="104" height="142" rx="16" fill="#5b5f7a"/><rect x="8" y="4" width="104" height="70" rx="16" fill="#6d7290"/><rect x="16" y="12" width="88" height="126" rx="10" fill="#3b3e55"/><path d="M22 128l12-12h12l-12 12zM46 128l12-12h12l-12 12zM70 128l12-12h12l-12 12z" fill="#ffcf4a"/><rect x="50" y="24" width="20" height="84" rx="10" fill="#17182a"/><circle class="led" cx="90" cy="26" r="6"/><g class="hand"><rect x="54" y="30" width="12" height="16" fill="#c9cde0"/><rect x="24" y="18" width="72" height="24" rx="12" fill="#e0304a"/><rect x="30" y="21" width="60" height="7" rx="3.5" fill="#ff8093"/></g></svg><span>Pull the switch</span></button>`,'power');
-  zoomTo(n); let y0=null; const lv=$('#lv'), me=shot;
-  const pull=async()=>{
-    if(lv.done)return; lv.done=true; const h=$(`[data-h="${n}"]`), live=()=>shot===me, t=$('.pw h2');
-    lv.classList.add('on'); $('span',lv).textContent=''; sfx.clunk(); buzz(60); await wait(420);
-    if(!calm) for(const [on,off] of [[110,260],[70,420]]){ if(!live())return; h.classList.add('lit'); sfx.zap(); buzz(20); await wait(on); h.classList.remove('lit'); await wait(off) }
-    if(!live())return; lv.classList.add('gone'); h.classList.add('ignite','lit');
-    const w=$$('.win',h).length; for(let i=0;i<w;i++)bell(523*2**([0,2,4,7,9,12,14,16,19][i%9]/12),i*.13,.12);
-    await wait(1150); if(!live())return;
-    setSky(R.sky); h.classList.add('boom'); sfx.boom(); sfx.cheer(); buzz([80,40,160]);
-    if(!calm){ ['flash','ring'].forEach(c=>{ const e=document.createElement('div'); e.className=c; document.body.append(e); setTimeout(()=>e.remove(),1100) }); const sc=$('#scene'); sc.classList.remove('quake'); void sc.getBoundingClientRect(); sc.classList.add('quake'); setTimeout(()=>sc.classList.remove('quake'),520) }
-    t.textContent=`${big1(place)} is back on!`; t.classList.remove('slam'); void t.offsetWidth; t.classList.add('slam');
-    burst(innerWidth/2,innerHeight*.52,110,16); [[.2,.34,250],[.82,.3,600],[.5,.24,1000],[.25,.42,1450]].forEach(([x,y,d])=>setTimeout(()=>live()&&firework(innerWidth*x,innerHeight*y),d));
-    await wait(2700); if(live())roundScore();
-  };
-  lv.onclick=pull; lv.onpointerdown=e=>y0=e.clientY; lv.onpointermove=e=>{ if(y0!==null&&e.clientY-y0>22)pull() }; lv.onpointerup=lv.onpointercancel=()=>y0=null;
-}
-function roundScore(){
-  const n=G.r, rs=G.rs[n], R=ROUNDS[n], end=n+1>=ROUNDS.length, left=ROUNDS.length-n-1;
-  screen('scene',hud(`Round ${n+1} done`)+`<div class="mid"><p class="tag">${R.name}</p><h2 class="disp"><span id="rp">${rs.pts.toLocaleString()}</span> points</h2><p class="how">${rs.of>1?`You got ${rs.right} out of ${rs.of}${R.got||''}. `:''}${end?'That’s every light in the village back on.':`${n+1} of ${ROUNDS.length} buildings lit, ${left} to go.`}</p>${G.joker===null&&n<LASTJ?`<p class="how"><b>Don’t forget your golden cracker.</b> You haven’t used it yet.</p>`:''}<button class="btn" id="n">${end?'See how you did':`On to round ${n+2}`}</button></div>`,'party');
-  lights(n+1,undefined,false); countTo($('#rp'),0,rs.pts); const me=shot;
-  if(end) setTimeout(()=>{ if(shot!==me)return; $('#scene svg').classList.add('treelit'); sfx.boom(); sfx.cheer(); for(let i=0;i<6;i++)setTimeout(()=>shot===me&&firework(innerWidth*(.12+Math.random()*.76),innerHeight*(.12+Math.random()*.36)),i*380) },calm?0:2100);
+  const n=G.r, rs=G.rs[n], R=ROUNDS[n], end=n+1>=ROUNDS.length;
+  lights(n); screen('scene',hud(`Round ${n+1} done`)+`<div class="mid"><p class="tag">${R.name}</p><h2 class="disp"><span id="rp">${rs.pts.toLocaleString()}</span> points</h2><p class="how">${rs.of>1?`You got ${rs.right} out of ${rs.of}${R.got||''}. `:''}${big1(PLACES[n])} is back on${end?', and that’s the whole village lit.':`. That’s ${n+1} of ${ROUNDS.length}.`}</p>${G.joker===null&&n<LASTJ?`<p class="how"><b>Don’t forget your golden cracker.</b> You haven’t used it yet.</p>`:''}<button class="btn" id="n">${end?'See how you did':`On to round ${n+2}`}</button></div>`);
+  countTo($('#rp'),0,rs.pts); const me=shot;
+  setTimeout(()=>{ if(shot!==me)return; const h=$(`[data-h="${n}"]`); h.classList.add('new','lit'); sfx.lit(); buzz(40);
+    const b=$('.roof',h).getBoundingClientRect(), x=b.left+b.width/2; burst(x,b.top,34,7); firework(x,Math.max(60,b.top-innerHeight*.12));
+    if(end) setTimeout(()=>{ if(shot!==me)return; $('#scene svg').classList.add('treelit'); sfx.boom(); [.25,.75,.5].forEach((p,i)=>setTimeout(()=>shot===me&&firework(innerWidth*p,innerHeight*(.2+i*.07)),i*260)) },700) },400);
   $('#n').onclick=()=>{ sfx.tap(); if(end)return results(); G.r++; G.i=0; save(); intro() };
 }
 function results(){
@@ -856,17 +807,21 @@ mash(q,s,done,R){
 },
 swipe(q,s,done,R){
   const cards=shuffle(q.cards); let i=0,n=0,pts=0,seen=0,stop=false;
-  const deck=add(s,'<div class="deck"></div>'), note=add(s,'<p class="note" role="status">Swipe the record, or use the buttons.</p>');
-  const ctl=add(s,'<div class="two ctl"><button class="btn" style="background:var(--no);color:#fff">Flopper</button><button class="btn" style="background:var(--yes);color:#fff">Topper</button></div>');
-  const end=()=>{ if(stop)return; stop=true; deck.remove(); removeEventListener('keydown',key); done({right:n>0,n,of:cards.length,pts,title:`${n} right`,x:seen<cards.length?`You got through ${seen} of ${cards.length}.`:'You got through the lot.'}) };
+  const m=G.joker===G.r?2:1, pips=add(s,`<div class="pipsT" aria-hidden="true">${cards.map(()=>'<i></i>').join('')}</div>`), deck=add(s,'<div class="deck"></div>'), note=add(s,'<p class="note" role="status">Swipe the record, or use the buttons.</p>');
+  const ctl=add(s,'<div class="two ctl"><button class="btn" style="background:#7fe0ff">← Flopper</button><button class="btn">Topper →</button></div>');
+  const end=()=>{ if(stop)return; stop=true; deck.remove(); removeEventListener('keydown',key); done({right:n>0,n,of:cards.length,pts,title:`${n} right`,x:`${seen-n} wrong. `+(seen<cards.length?`You got through ${seen} of ${cards.length}.`:'You got through the lot.')}) };
   const make=(c,k)=>{ const e=document.createElement('div'); e.className='rec'; e.style.cssText=`--c:${COLS[k%4]};${k>i?'transform:scale(.94) translateY(18px);':''}`; e.innerHTML=`<b class="stamp"></b><p class="disp">${c[0]}</p><p>${c[1]}</p>`; return e };
   const draw=()=>{ deck.innerHTML=''; if(i>=cards.length)return end(); if(cards[i+1])deck.append(make(cards[i+1],i+1)); const e=make(cards[i],i); deck.append(e); drag(e) };
-  const go=yes=>{ if(stop||deck.busy)return; deck.busy=true; const c=cards[i], ok=!!c[2]===yes, e=deck.lastChild; seen++; if(ok){ n++; pts+=60; bell(1047+n*40) } else { pts-=30; sfx.no(); buzz(80) }
-    note.innerHTML=`${ok?'Right.':'Wrong.'} ${c[3]}`; e.style.transition='transform .28s ease-in,opacity .28s'; e.style.transform=`translate(${yes?130:-130}%,-20px) rotate(${yes?26:-26}deg)`; e.style.opacity=0;
-    setTimeout(()=>{ deck.busy=false; if(!stop){ i++; draw() } },280) };
+  const go=yes=>{ if(stop||deck.busy)return; deck.busy=true; const c=cards[i], ok=!!c[2]===yes, e=deck.lastChild, look=ok?650:1150; seen++; if(ok){ n++; pts+=60; bell(1047+n*40); bell(1568+n*40,.09) } else { pts-=30; sfx.no(); buzz(80) }
+    if(T)T.hold(look+260); // the clock waits while they see how they did
+    pips.children[i].className=ok?'ok':'bad'; e.style.transition='transform .15s'; e.style.transform='';
+    add(e,`<div class="verdict" style="--v:var(--${ok?'yes':'no'})"><svg viewBox="0 0 60 60" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ok?'M9 32l14 15L51 14':'M13 13l34 34M47 13L13 47'}"/></svg><span class="disp">${ok?'Right':'Wrong'} ${ok?'+'+60*m:'−'+30*m}</span><b style="font-size:19px">It was a ${c[2]?'topper':'flopper'}</b></div>`);
+    note.innerHTML=`<b>${c[0]}:</b> ${c[3]}`;
+    setTimeout(()=>{ e.style.transition='transform .26s ease-in,opacity .26s'; e.style.transform=`translate(${yes?130:-130}%,-20px) rotate(${yes?26:-26}deg)`; e.style.opacity=0 },look);
+    setTimeout(()=>{ deck.busy=false; if(!stop){ i++; draw() } },look+260) };
   const drag=e=>{ let x0=null,dx=0; const st=$('.stamp',e);
-    e.onpointerdown=ev=>{ x0=ev.clientX; e.setPointerCapture(ev.pointerId); e.style.transition='none' };
-    e.onpointermove=ev=>{ if(x0===null)return; dx=ev.clientX-x0; e.style.transform=`translateX(${dx}px) rotate(${dx/14}deg)`; st.textContent=dx>0?'Topper':'Flopper'; st.style.background=dx>0?'var(--yes)':'var(--no)'; st.style.opacity=Math.min(1,Math.abs(dx)/80) };
+    e.onpointerdown=ev=>{ if(deck.busy)return; x0=ev.clientX; e.setPointerCapture(ev.pointerId); e.style.transition='none' };
+    e.onpointermove=ev=>{ if(x0===null)return; dx=ev.clientX-x0; e.style.transform=`translateX(${dx}px) rotate(${dx/14}deg)`; st.textContent=dx>0?'Topper':'Flopper'; st.style.background=dx>0?'var(--gold)':'#7fe0ff'; st.style.color='var(--ink)'; st.style.opacity=Math.min(1,Math.abs(dx)/80) };
     e.onpointerup=e.onpointercancel=()=>{ if(x0===null)return; x0=null; if(Math.abs(dx)>80)go(dx>0); else { e.style.transition='transform .3s'; e.style.transform=''; st.style.opacity=0 } dx=0 } };
   const key=ev=>{ if(!deck.isConnected)return removeEventListener('keydown',key); if(ev.key=='ArrowLeft')go(false); if(ev.key=='ArrowRight')go(true) };
   addEventListener('keydown',key); [...ctl.children].forEach((b,k)=>b.onclick=()=>go(!!k)); draw(); startTimer(R.secs,end);
