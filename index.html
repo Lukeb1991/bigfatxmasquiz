@@ -35,11 +35,11 @@ h1,h2,h3,p{margin:0}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 /* ---------- Scene ---------- */
-.sky,.scene,canvas{position:fixed;inset:0;pointer-events:none}
+.sky,.scene,canvas{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;pointer-events:none;will-change:transform}
 .sky{background:linear-gradient(var(--a),var(--b) 92%)}
 .sky::after{content:'';position:absolute;inset:0;background:#12040f;opacity:0;transition:opacity .8s}
 [data-view=game] .sky::after{opacity:.42}
-.scene{display:flex;justify-content:center;align-items:flex-end;transition:transform 1.1s cubic-bezier(.3,.9,.3,1)}
+.scene{overflow:hidden;padding-bottom:0;padding-bottom:calc(100lvh - 100svh);display:flex;justify-content:center;align-items:flex-end;transition:transform 1.1s cubic-bezier(.3,.9,.3,1)}
 .scene svg{width:min(100vw,760px,66vh);height:auto;overflow:visible;flex:none;display:block}
 [data-view=game] .scene{transform:translateY(min(34vw,250px))}
 .moon{position:absolute;left:0;top:0;width:clamp(68px,17vw,140px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 50px 12px #fff3,0 0 120px 40px #ffe9c422;opacity:0;transition:opacity .9s;pointer-events:none}
@@ -61,15 +61,15 @@ h1,h2,h3,p{margin:0}
 @keyframes puff{from{transform:none;opacity:.8}to{transform:translate(7px,-22px);opacity:0}}
 .new .win{transition-delay:calc(var(--i)*.05s)}.new .eave,.new .door{transition-delay:.35s}
 .new{animation:hop .5s cubic-bezier(.3,0,.3,1)}.new .glow{animation:swell 1.3s}
-@keyframes hop{40%{transform:translateY(-8px)}}@keyframes swell{30%{opacity:1;filter:brightness(1.6)}}
-.next .roof{animation:pulse 1.1s infinite alternate}
+@keyframes hop{40%{transform:translateY(-8px)}}@keyframes swell{30%{opacity:1}}
+.next .roof{animation:roof 1.1s infinite alternate}@keyframes roof{to{fill:#ffe08a}}
 @keyframes pulse{to{filter:brightness(1.7)}}
 .bulbT{fill:#3b2846;transition:fill .4s}
 .treelit .bulbT:nth-child(3n){fill:#ff5470}.treelit .bulbT:nth-child(3n+1){fill:#ffdb6e}.treelit .bulbT:nth-child(3n+2){fill:#7fe0ff}
 #fx{z-index:9}
 
 /* ---------- Layout ---------- */
-#app{position:relative;z-index:2;min-height:100dvh;max-width:660px;margin:auto;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#app{position:relative;z-index:2;min-height:100vh;min-height:100svh;max-width:660px;margin:auto;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 [data-view=scene] #app{padding-bottom:min(50vw,34vh,360px)}
 .slam{animation:slam .6s cubic-bezier(.2,1.5,.4,1)!important}
 @keyframes slam{from{transform:scale(2.6);opacity:0}}
@@ -581,14 +581,14 @@ $('.sleigh').innerHTML=(()=>{
 })();
 // The moon only ever sits in empty sky. If there’s no gap for it, it stays hidden.
 let flight=null, flying=false;
-function placeMoon(){
+function placeMoon(fresh){ // fresh: a new screen has just been drawn
   const m=$('.moon'), b=document.body; if(b.dataset.view=='game'){ m.style.transition='none'; m.style.opacity=0; return fly() }
-  app.classList.add('still'); const box=[], w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);
+  if(fresh)app.classList.add('still'); const box=[], w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ if(!w.currentNode.data.trim())continue; const g=document.createRange(); g.selectNodeContents(w.currentNode); box.push(...g.getClientRects()) }
-  $$('button,input,.panel,.rules',app).forEach(e=>box.push(e.getBoundingClientRect())); app.classList.remove('still');
+  $$('button,input,.panel,.rules',app).forEach(e=>box.push(e.getBoundingClientRect())); if(fresh)app.classList.remove('still');
   const d=m.clientWidth||70, vw=document.documentElement.clientWidth, vh=innerHeight, pad=10; let spot=null;
-  for(const x of [vw*.93-d,vw*.07]) for(let y=14;y+d<vh*.55&&!spot;y+=6) if(!box.some(r=>r.right>x-pad&&r.left<x+d+pad&&r.bottom>y-pad&&r.top<y+d+pad))spot=[x,y];
-  const at=spot?[spot[0]+'px',spot[1]+scrollY+'px']:null;
+  for(const x of [vw*.93-d,vw*.07]) for(let y=14;y+d<vh*.55&&!spot;y+=6) if(!box.some(r=>r.right>x-pad&&r.left<x+d+pad&&r.bottom+scrollY>y-pad&&r.top+scrollY<y+d+pad))spot=[x,y];
+  const at=spot?[spot[0]+'px',spot[1]+'px']:null;
   if(!at||m.style.left!==at[0]||m.style.top!==at[1]||m.style.opacity!=1){ m.style.transition='none'; m.style.opacity=0; if(at){ [m.style.left,m.style.top]=at; void m.getBoundingClientRect(); m.style.transition=''; m.style.opacity=1 } }
   fly(spot?[spot[0]+d/2,spot[1]+d/2]:[vw*.7,vh*.12]);
 }
@@ -602,9 +602,9 @@ function fly(c){ // a smooth arc that takes Santa across the face of the moon
 /* ----- snow and confetti ----- */
 const cs=$('#snow'), cf=$('#fx'), sx=cs.getContext('2d'), fx=cf.getContext('2d');
 let W,H,D,flakes=[],bits=[],wind=0;
-function size(){ if(innerWidth===W&&innerHeight<=H)return; W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1); [cs,cf].forEach(c=>{c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px'});
+function size(){ W=innerWidth;H=cs.clientHeight||innerHeight;D=Math.min(2,devicePixelRatio||1); [cs,cf].forEach(c=>{c.width=W*D;c.height=H*D});
   flakes=Array.from({length:Math.min(170,W*H/4800|0)},()=>({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()**2*1.2,p:Math.random()*7})) }
-let px=0; addEventListener('pointermove',e=>{ wind+=(e.clientX-px)*.012; wind=Math.max(-5,Math.min(5,wind)); px=e.clientX });
+let px=0; addEventListener('pointerdown',e=>{ px=e.clientX }); addEventListener('pointermove',e=>{ wind+=(e.clientX-px)*.012; wind=Math.max(-5,Math.min(5,wind)); px=e.clientX });
 function frame(t){
   sx.setTransform(D,0,0,D,0,0); sx.clearRect(0,0,W,H); sx.fillStyle='#fff'; wind*=.97;
   for(const f of flakes){ f.y+=f.z*1.1; f.x+=Math.sin(t/1400+f.p)*.35*f.z+wind*f.z; if(f.y>H+6){f.y=-6;f.x=Math.random()*W} if(f.x>W+6)f.x=-6; if(f.x<-6)f.x=W+6;
@@ -656,7 +656,7 @@ const matches = (g,q) => { g=norm(g); return !!g && ((q.exact||[]).some(a=>norm(
 /* ----- shared bits of screen ----- */
 const setSky = s => { const r=document.documentElement.style; r.setProperty('--a',s[0]); r.setProperty('--b',s[1]) };
 let shot=0; // goes up on every screen, so old animations know to stop
-function screen(view,html,cls='',sleigh=false){ stopTimer(); stopSong(); shot++; const b=document.body; b.dataset.view=view; b.className=cls; app.innerHTML=html; scrollTo(0,0); flying=sleigh; placeMoon() }
+function screen(view,html,cls='',sleigh=false){ stopTimer(); stopSong(); shot++; const b=document.body; b.dataset.view=view; b.className=cls; app.innerHTML=html; scrollTo(0,0); flying=sleigh; placeMoon(true) }
 const muteIcon = () => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/>${muted?'<path d="M17 9l5 6m0-6l-5 6"/>':'<path d="M17 9q3 3 0 6M20 6q5 6 0 12"/>'}</svg>`;
 const hud = sub => `<header class="hud">${av(G.av)}<div class="who">${esc(G.name)}<small>${sub}</small></div><div class="pts" id="pts">${G.score.toLocaleString()}</div><button class="mute" id="mute" aria-label="${muted?'Turn sound on':'Turn sound off'}">${muteIcon()}</button></header>`;
 function countTo(el,a,b){ if(!el)return; if(calm){ el.textContent=b.toLocaleString(); return } const t0=performance.now(); (function f(t){ const k=Math.min(1,Math.max(0,(t-t0)/800)),e=1-(1-k)**3; el.textContent=Math.round(a+(b-a)*e).toLocaleString(); if(k<1)requestAnimationFrame(f) })(t0) }
@@ -904,7 +904,10 @@ function playSong(q,secs,end,fail){
 
 /* ----- go ----- */
 document.addEventListener('click',e=>{ const m=e.target.closest('#mute'); if(m){ muted=!muted; store('bfq-mute',muted); m.innerHTML=muteIcon(); m.setAttribute('aria-label',muted?'Turn sound on':'Turn sound off'); sfx.tap() } });
-village(); size(); addEventListener('resize',()=>{ size(); placeMoon() }); document.fonts&&document.fonts.ready.then(placeMoon); requestAnimationFrame(frame);
+village(); size(); 
+// On phones, scrolling hides the address bar and that counts as a resize. Only react when the width really changes.
+addEventListener('resize',()=>{ if(innerWidth===W&&matchMedia('(pointer:coarse)').matches)return; size(); placeMoon() });
+document.fonts&&document.fonts.ready.then(()=>placeMoon()); requestAnimationFrame(frame);
 if(calm) flakes=[];
 if(G.on&&G.sent) G=blank();
 LEADERBOARD.flush().catch(()=>{}); // send anything left over from last time
